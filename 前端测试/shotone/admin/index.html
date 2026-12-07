@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F7F7F5">
+  <title>SHOTONE 运营后台</title>
+  <link rel="icon" href="/admin/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin/styles.css">
+</head>
+<body>
+  <div class="auth-shell" id="auth-view">
+    <header class="auth-topbar">
+      <div class="brand"><span class="brand-mark">S1</span><span>SHOTONE</span></div>
+      <span class="build-tag">ADMIN CONSOLE</span>
+    </header>
+    <main class="auth-main">
+      <section class="auth-copy">
+        <p class="kicker">OPERATIONS / CONTROL</p>
+        <h1>把生成流程，<br>稳稳握在手里。</h1>
+        <p>监控任务、线路、提示词和备份。所有密钥只保存在本机，后台仅展示尾号。</p>
+        <div class="proof-row"><span class="badge accent">双因素登录</span><span class="badge">版本回滚</span><span class="badge ok">本地部署</span></div>
+      </section>
+      <section class="auth-panel">
+        <div class="auth-card">
+          <div id="auth-loading"><div class="skeleton line"></div><div class="skeleton line short"></div><p class="muted">正在检查系统状态…</p></div>
+          <div id="auth-login" hidden>
+            <p class="kicker">WELCOME BACK</p>
+            <h2>登录运营后台</h2>
+            <p class="muted">请输入账号、密码与手机验证器中的 6 位动态码。</p>
+            <form id="login-form" class="auth-form">
+              <div class="field"><label class="field-label" for="login-email">管理员邮箱</label><input class="input" id="login-email" type="email" inputmode="email" autocomplete="username" enterkeyhint="next" required></div>
+              <div class="field"><label class="field-label" for="login-password">密码</label><input class="input" id="login-password" type="password" autocomplete="current-password" enterkeyhint="next" required></div>
+              <div class="field"><label class="field-label" for="login-code">动态验证码</label><input class="input mono" id="login-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" enterkeyhint="go" placeholder="6 位数字" required></div>
+              <p class="form-error" id="login-error" aria-live="polite"></p>
+              <button class="button primary wide" type="submit" id="login-submit">登录</button>
+            </form>
+            <div class="demo-access" id="demo-access" hidden>
+              <div class="divider-line"><span>或</span></div>
+              <button class="button secondary wide" type="button" id="demo-admin-login">一键进入演示后台</button>
+              <p class="tiny">仅在本机演示模式显示，不需要输入账号、密码或验证码，也不接触真实数据。</p>
+            </div>
+            <p class="tiny">动态码来自你的手机验证器。找不到？请联系所有者重置。</p>
+          </div>
+          <div id="auth-setup" hidden>
+            <p class="kicker">FIRST RUN</p>
+            <h2>初始化所有者</h2>
+            <p class="muted">这是首次运行。创建所有者后，系统会生成一次性的动态验证码密钥。</p>
+            <form id="setup-form" class="auth-form">
+              <div class="field"><label class="field-label" for="setup-email">所有者邮箱</label><input class="input" id="setup-email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required></div>
+              <div class="field"><label class="field-label" for="setup-password">密码</label><input class="input" id="setup-password" type="password" autocomplete="new-password" minlength="10" enterkeyhint="go" required><p class="field-help">至少 10 位，建议使用密码管理器生成。</p></div>
+              <p class="form-error" id="setup-error" aria-live="polite"></p>
+              <button class="button primary wide" type="submit" id="setup-submit">创建所有者</button>
+            </form>
+          </div>
+          <div id="auth-confirm" hidden>
+            <p class="kicker">TWO-FACTOR</p>
+            <h2>绑定动态验证码</h2>
+            <p class="muted">把下面的密钥加入手机验证器，然后输入生成的 6 位动态码。</p>
+            <div class="secret-box"><span id="setup-secret"></span></div>
+            <p class="field-help">otpauth 链接：<span class="mono break" id="setup-uri"></span></p>
+            <div class="notice">恢复码只显示这一次，请妥善保存：<br><span class="mono break" id="setup-recovery"></span></div>
+            <form id="confirm-form" class="auth-form">
+              <div class="field"><label class="field-label" for="confirm-code">6 位动态码</label><input class="input mono" id="confirm-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" enterkeyhint="done" required></div>
+              <p class="form-error" id="confirm-error" aria-live="polite"></p>
+              <button class="button primary wide" type="submit">完成绑定，去登录</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="admin-shell" id="admin-view" hidden>
+    <header class="admin-topbar">
+      <div class="brand"><span class="brand-mark">S1</span><span>SHOTONE</span><span class="admin-label">运营后台</span></div>
+      <div class="admin-user"><span id="user-label"></span><button class="button ghost small" type="button" id="logout-button">退出</button></div>
+    </header>
+    <nav class="admin-tabs" id="admin-tabs" aria-label="后台导航"></nav>
+    <main class="admin-main">
+      <div class="admin-heading">
+        <div><p class="kicker" id="page-kicker">OVERVIEW</p><h1 id="page-title">运行概览</h1></div>
+        <button class="button secondary small" type="button" id="refresh-button">刷新</button>
+      </div>
+      <div id="admin-content" aria-live="polite"></div>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-head"><h2 id="modal-title"></h2><button class="icon-button" type="button" id="modal-close" aria-label="关闭">×</button></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+  <script src="/admin/app.js" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "shotone-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SHOTONE single-machine backend, admin console and task pipeline",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/main.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
